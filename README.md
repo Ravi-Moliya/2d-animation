@@ -4,7 +4,7 @@ One skill that makes four kinds of animated video from code: 2D water animation,
 
 ## Download
 
-### [⬇️ Download 2d-animation.zip](https://github.com/krishnagoswami52/2d-animation/raw/main/2d-animation.zip)
+### [⬇️ Download 2d-animation.zip](https://github.com/Ravi-Moliya/2d-animation/raw/main/2d-animation.zip)
 
 Click the link above and the zip saves straight to your computer.
 

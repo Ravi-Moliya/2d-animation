@@ -6,9 +6,11 @@ One skill that makes four kinds of animated video from code: 2D water animation,
 
 ## Download
 
-### [⬇️ Download techpm-2d-animation.zip](https://github.com/krishnagoswami52/2d-animation/raw/main/techpm-2d-animation.zip)
+### [⬇️ Download techpm-2d-animation.zip](https://github.com/Ravi-Moliya/2d-animation/raw/feature/free-voiceover/techpm-2d-animation.zip)
 
 Click the link above and the zip saves straight to your computer.
+
+> This package currently lives on the **`feature/free-voiceover`** branch (not `main`). After the branch is merged, switch this link back to `.../raw/main/techpm-2d-animation.zip`.
 
 > Do not use the green **Code → Download ZIP** button. That zip puts everything inside an extra folder, so the upload in Gemini will not find `SKILL.md`.
 

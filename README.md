@@ -1,6 +1,6 @@
 # TechCM Creative - 2D Animation (skill)
 
-One skill that makes four kinds of animated video from code: 2D water animation, documentary evidence-board videos, stickman stories, and Ottoman-Empire-style map history videos.
+One skill that makes four kinds of animated video from code: 2D water animation, documentary evidence-board videos, stickman stories, and Ottoman-Empire-style map history videos — with **English or Hindi** narration.
 
 ## Download
 
@@ -18,14 +18,22 @@ Click the link above and the zip saves straight to your computer.
 
 ## How a video gets made
 
-Pick a style, pick one of the suggested topics, pick 1, 3 or 6 minutes, copy the voiceover text into ElevenLabs or any voice tool, upload the MP3, and the skill renders the finished 1080p video with sound effects.
+Pick a style → topic → length → **English or Hindi** → script → then narrate with either:
+
+1. **Upload your own** MP3/WAV, or  
+2. **Free built-in voice** — open-source engines (no account):
+   - **English:** Kokoro, Chatterbox Turbo (emotion tags)
+   - **Hindi:** Kitten TTS 2 Mini, Kokoro, Chatterbox Multilingual
+
+Then it renders the finished 1080p video with sound effects.
 
 ## What is inside
 
-- `SKILL.md` - the instructions the assistant follows.
-- `references/` - script, topics, motion and per-style guides.
-- `scripts/techcm/` - the rendering engine (Python, numpy, pycairo, ffmpeg; works offline).
-- `examples/` - one short worked film per style. Run `python3 examples/water_demo.py all` to render a sample.
-- `assets/` - fonts, sound effects and map data, stored as text so the skill can be uploaded.
+- `SKILL.md` — instructions the assistant follows.
+- `references/` — script, topics, motion, free-voice and per-style guides.
+- `scripts/techcm/` — rendering engine (Python, numpy, pycairo, ffmpeg).
+- `scripts/tts.py` + `scripts/voice/` — free multi-engine voiceover (Kokoro / Kitten / Chatterbox).
+- `examples/` — one short worked film per style.
+- `assets/` — fonts, SFX and map data (text-friendly for skill upload).
 
 Licence: MIT. Third-party material is listed in `references/credits.md`.

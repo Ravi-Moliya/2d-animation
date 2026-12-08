@@ -19,9 +19,23 @@ TechCM Creative - 2D Animation is released under the MIT licence (`LICENSE.txt`)
 
 Licence texts: `licenses/OFL-1.1.txt`, `licenses/Apache-2.0.txt`.
 
+## Optional free voiceover (not bundled; downloaded on first use)
+
+| What | Where | Licence |
+|---|---|---|
+| Kokoro-82M voice weights | `scripts/tts.py --engine kokoro` → `~/.cache/techcm-voice` (or `TECHCM_VOICE_DIR`) | Apache-2.0 ([hexgrad/kokoro](https://github.com/hexgrad/kokoro)) |
+| `kokoro-onnx` runner | pip | MIT ([thewh1teagle/kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)) |
+| espeak-ng phonemizer (kokoro-onnx dependency) | pip transitive | GPL-3.0, used unchanged as a separate component |
+| Kitten TTS 2 Mini | `scripts/tts.py --engine kitten` (HF `KittenML/kitten-tts-2-mini`) | Apache-2.0 (models, voice packs, G2P). Not the larger KittenTTS 2 1.7B community licence |
+| `kittenml` runner | pip | follow package / model card |
+| Chatterbox Turbo / Nano / Multilingual | `scripts/tts.py --engine chatterbox-turbo\|chatterbox-multi` | MIT ([resemble-ai/chatterbox](https://github.com/resemble-ai/chatterbox)); every output has an inaudible Perth watermark |
+| Chatterbox demo reference WAV | downloaded once for Turbo default speaker | Resemble demo sample (use `--ref` only with consent for other voices) |
+
+These weights allow commercial use (including monetised YouTube) under Apache-2.0 / MIT as published. They are licensed open weights, not public domain. Keep this credits file when redistributing the skill. The free-voice CLI design was adapted from the stickman skill's free-voice addition (MIT).
+
 ## Adapted
 
-- Stickman look, motion rules, one-world method and the fable script structure are adapted from the `/stickman` skill, MIT licence, (c) 2026 michxlai (`licenses/stickman-MIT.txt`). The stick-figure renderer here is a new Python implementation; the original's browser engine, 3D mode and built-in voice are not included because this skill must run without a browser or downloads.
+- Stickman look, motion rules, one-world method and the fable script structure are adapted from the `/stickman` skill, MIT licence, (c) 2026 michxlai (`licenses/stickman-MIT.txt`). The stick-figure renderer here is a new Python implementation; the original's browser engine and 3D mode are not included because this skill must run without a browser. Free multilingual voiceover (`scripts/tts.py` + `scripts/voice/`) was added so narrated films do not require an uploaded MP3.
 - The evidence-board grammar, beat names and vintage-insert recipe come from the TechCM Documentary skill.
 - The five water modes, palette and Hinglish rules come from the Documentary 2D Animation (Depth Theory style) skill.
 

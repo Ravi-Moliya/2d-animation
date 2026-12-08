@@ -34,6 +34,14 @@ if not ff and have("imageio_ffmpeg"):
 print(f"  ffmpeg   {'OK ' + ff if ff else 'MISSING  <- required'}"); ok &= bool(ff)
 for mod, why in (("PIL", "optional"), ("gi", "optional: Devanagari on-screen text via Pango"), ("faster_whisper", "optional: word-level voiceover timing")):
     print(f"  {mod:8s} {'yes' if have(mod) else 'no'}   ({why})")
+# Free voiceover engines (optional). Not required for render; needed only for Path B.
+py = tuple(int(x) for x in sys.version.split()[0].split(".")[:2])
+kokoro_py_ok = (3, 10) <= py < (3, 14)
+note = "" if kokoro_py_ok else f" — this is {sys.version.split()[0]}; kokoro needs 3.10-3.13"
+print(f"  kokoro   {'yes' if have('kokoro_onnx') else 'no'}   (optional EN/HI VO{note})")
+kitten_ok = have("kittenml") or have("kitten_tts")
+print(f"  kitten   {'yes' if kitten_ok else 'no'}   (optional Kitten TTS 2 Mini — strong Hindi)")
+print(f"  chatter  {'yes' if have('chatterbox') else 'no'}   (optional Chatterbox Turbo/Multi — emotion tags + watermark)")
 if not ok:
     print("\nNOT READY. This skill needs python3 + numpy + pycairo + ffmpeg. Without them, deliver the script, storyboard table and\n"
           "voiceover text only, and say plainly that rendering is not possible in this environment.")

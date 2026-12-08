@@ -1,73 +1,75 @@
 # Voiceover timing and sound
 
-The voiceover is the clock. The user generates it from the script (ElevenLabs or any text-to-speech site, or their own recording) and uploads an MP3 or WAV. Everything on screen is then pinned to it.
+The voiceover is the clock. Everything on screen is pinned to it.
+
+## Paths
+
+1. **Upload** — user MP3/WAV from ElevenLabs / any TTS / recording.
+2. **Free built-in** — `scripts/tts.py` with `--lang en|hi` and `--engine kokoro|kitten|chatterbox-turbo|chatterbox-multi` (see `free-voice.md`).
+
+An uploaded file always wins when both are available.
 
 ## 1. Time the voiceover
+
+### Upload path
 
 ```
 python3 SKILL/scripts/align.py voice.mp3 work/script.txt --out work/timing.json
 ```
 
-`script.txt` must be the exact text that was spoken. The tool measures the file, finds the pauses, spreads the sentences across the spoken stretches by their length, and snaps each sentence start to a real pause. It prints one row per sentence: start, end, the pause after it, and the text.
+`script.txt` must be the exact text that was spoken. Check sentence starts if you can listen. Hinglish may need `--d 0.15`. Film length = VO length + 1–2 s tail.
 
-- **Check it.** If you can listen to the audio yourself, do, and compare a few sentence starts (first, middle, last, and any after a long pause). Fix a wrong start by editing `timing.json`.
-- Hinglish delivery has short pauses. If too few pauses are found, the tool already retries with tighter settings; you can also pass `--d 0.15` or, for a noisy recording, `--noise -30`.
-- If the spoken audio differs from the script (the user changed lines), ask for the final text or transcribe the audio, then align again.
-- The film's length is the voiceover's length plus a tail of 1-2 seconds for the last image.
+### Free built-in path
+
+```
+python3 SKILL/scripts/tts.py work work/script.txt --lang hi --engine kitten --voice Arjun
+```
+
+Writes `vo.wav`, `vo.mp3`, and TechCM `timing.json` with exact TTS line starts. Use `film.voice("vo.wav")`. For **Chatterbox**, `script.txt` must include emotion tags (`[chuckle]`, `[sigh]`, …) — see `free-voice.md`.
 
 ## 2. Use the timings
 
 ```python
 T = Timing.load("timing.json")
-T[3].start, T[3].end, T[3].dur        # sentence 3
-T.at("Constantinople")                # when that word is spoken (estimated inside its sentence)
+T[3].start, T[3].end, T[3].dur
+T.at("Constantinople")
 ```
 
-- Scene boundaries sit on sentence starts, or 0.1-0.2 s before them so the picture leads the word.
-- A mark (circle, underline, stamp, pop, counter landing) starts so that it **finishes** on the word: `t0 = T.at("midnight") - 0.3`.
-- Long pause after a sentence (`pause_after` > 0.6 s) = a natural place for a transition, a title beat or a held image.
-- Never time from the word-count estimate once the audio exists.
+- Scene boundaries on sentence starts (or 0.1–0.2 s early).
+- Marks finish on the word: `t0 = T.at("midnight") - 0.3`.
+- Long `pause_after` (> 0.6 s) → transition / hold.
+- Never time from word-count once audio exists.
 
 ## 3. Sound design
 
-Every visible event gets a sound on the same clock, placed 1-2 frames before the visual contact.
+Every visible event gets a sound on the same clock, 1–2 frames before contact.
 
 | Event | Sound |
 |---|---|
-| Camera move, card slide, scene whip | `whoosh` (longer and lower = heavier), `swish` for small moves |
-| Text typing on, HUD labels | `keys` (n = characters), `tick`, `blip`, `data` for rolling numbers |
-| Marker circle, underline, ink on a map | `scratch`, `ink` |
-| Stamp, slam, cut to a big image | `stamp`, `impact`, `boom` |
-| Reveal coming | `riser` ending exactly on the reveal |
-| Water | `bubbles`, `splash`, `sonar`, bed `underwater` or `surface` |
-| Reticle lock, counters | `lock`, `data`, `blip` |
-| Map pops, pins, icons | `pop`, `ding` (light scenes only) |
-| Battle and march | `swords`, `hooves`, `cannon`, `drums`, `horn`, `crowd`, bed `battle` |
-| Paper and documents | `paper`, `shutter` |
-| Footsteps, doors, objects | `step`, `sfx(file=...)` real recordings |
-| Vintage insert | bed `projector`, everything else at half gain |
+| Camera move, card slide, whip | `whoosh`, `swish` |
+| Text typing, HUD | `keys`, `tick`, `blip`, `data` |
+| Marker, underline, ink | `scratch`, `ink` |
+| Stamp, slam | `stamp`, `impact`, `boom` |
+| Reveal coming | `riser` ending on the reveal |
+| Water | `bubbles`, `splash`, `sonar`, bed `underwater` / `surface` |
+| Map pops | `pop`, `ding` (light only) |
+| Battle / march | `swords`, `hooves`, `cannon`, `drums`, bed `battle` |
+| Paper | `paper`, `shutter` |
+| Footsteps / doors | `step`, `sfx(file=...)` |
+| Vintage insert | bed `projector` |
 | Glitch title | `glitch` + `boom` |
 
-Mood rules:
-- Tense or dark scenes: pitch real sounds down (`pitch=.6`-`.8`), no bells or bright chimes, add `wet=.2` for space.
-- Silence is a tool: end a bed half a second before a big moment.
-- Do not carpet the film with effects. One clear sound per event; three or four a sentence at most.
-
-Music and beds by style (the user's wishes override these):
+Mood: tense scenes → lower `pitch`, no bright bells, optional `wet=.2`. One clear sound per event.
 
 | Style | Ambience | Music bed |
 |---|---|---|
-| Water | `underwater`, `surface`, `room` under journal cards | none by default |
-| Documentary | none or `room` | `drone` throughout, `pulse` as tension rises, `projector` in vintage inserts |
-| Stickman | the set's own: `street`, `rain`, `room`, `night`, `wind` | none by default; `warm` / `sad` / `hopeful` if asked |
-| Empire | `wind`, `battle`, `fire` in scenes | `epic` at low gain |
+| Water | `underwater`, `surface`, `room` | none by default |
+| Documentary | `room` | `drone` / `pulse`; `projector` in vintage |
+| Stickman | `street`, `rain`, `room`, … | none by default |
+| Empire | `wind`, `battle`, `fire` | `epic` at low gain |
 
-If the user uploads their own music track, add `film.music_file("track.mp3", gain=.25)`. Never download music.
+User music: `film.music_file("track.mp3", gain=.25)`. Never download music.
 
 ## 4. The mix
 
-`film.audio()` (part of `all`) builds `audio.wav`: effects, beds and voice, with effects and beds ducked under speech automatically. The final step normalises the whole film to about -14 LUFS, the level YouTube expects.
-
-It prints a report: number of effects and beds, whether a voice is present, RMS levels, peak and spectral centroid. Put the key numbers in the delivery note and say plainly: **these were measured, not heard**. Ask the user to listen once and tell you if the effects or the bed should come up or down; then change the `gain=` values and run `python3 film.py mux` (no re-render needed).
-
-Typical fixes: voice hard to hear -> lower bed gains to .3-.5; effects too loud -> multiply cue gains by .6; mix feels empty -> add a quiet ambience bed for the scene's place.
+`film.audio()` (in `all`) builds `audio.wav` with ducking under speech, then normalises toward about -14 LUFS. Report measured numbers; say they were not heard. Remix with `python3 film.py mux` after gain tweaks.

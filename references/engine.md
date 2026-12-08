@@ -8,7 +8,10 @@ Everything renders with `python3 + numpy + pycairo + ffmpeg`, offline. The engin
 |---|---|
 | `python3 SKILL/scripts/doctor.py` | Checks the machine, fonts and speed; prints READY or exactly what is missing |
 | `python3 SKILL/scripts/new_film.py <style> work` | Creates `work/film.py` from that style's worked example |
-| `python3 SKILL/scripts/align.py voice.mp3 script.txt --out timing.json` | Sentence timings from the voiceover |
+| `python3 SKILL/scripts/align.py voice.mp3 script.txt --out timing.json` | Sentence timings from an uploaded voiceover |
+| `python3 SKILL/scripts/tts.py work script.txt --lang en\|hi --engine kokoro\|kitten\|chatterbox-turbo\|chatterbox-multi` | Free built-in VO → `vo.wav`, `vo.mp3`, `timing.json` (see `free-voice.md`) |
+| `python3 SKILL/scripts/tts.py --engines` | Engines allowed per language |
+| `python3 SKILL/scripts/tts.py --engine kokoro --list-voices` | Lists voices for that engine |
 | `python3 film.py storyboard` | One frame per scene -> `storyboard.png`, plus a scene table |
 | `python3 film.py stills 3,8.5,12` | Those moments -> `stills/*.png` and `sheet.png` |
 | `python3 film.py all --out final.mp4` | Render + sound + final MP4 + `qc_sheet.jpg` |

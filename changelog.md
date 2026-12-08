@@ -2,6 +2,11 @@
 
 ## feature/free-voiceover
 
+### Skill rename
+
+- Skill id renamed from `2d-animation` → **`techpm-2d-animation`** so uploads do not collide with an older install.
+- Package zip renamed to `techpm-2d-animation.zip`. Invoke with `@techpm-2d-animation`.
+
 ### Multilingual free voiceover
 
 - **Language first:** English or Hindi before writing the final VO path.

@@ -1,6 +1,6 @@
 ---
-name: 2d-animation
-description: TechCM Creative 2D animation studio. Makes finished 1080p animated videos entirely from code in four styles - 2D water animation, documentary evidence-board, stickman stories, and empire map history - with English or Hindi narration. Voiceover can be a user-uploaded MP3/WAV or free built-in open-source voices (Kokoro, Kitten TTS 2 Mini, Chatterbox Turbo/Multilingual). Use when the user types @2D-animation or asks for a 2D animation, documentary, stickman, empire/history map video, viral topics, voiceover script, free voiceover, or turning a voiceover into a finished video with sound effects.
+name: techpm-2d-animation
+description: TechCM Creative 2D animation studio. Makes finished 1080p animated videos entirely from code in four styles - 2D water animation, documentary evidence-board, stickman stories, and empire map history - with English or Hindi narration. Voiceover can be a user-uploaded MP3/WAV or free built-in open-source voices (Kokoro, Kitten TTS 2 Mini, Chatterbox Turbo/Multilingual). Use when the user types @techpm-2d-animation or asks for a 2D animation, documentary, stickman, empire/history map video, viral topics, voiceover script, free voiceover, or turning a voiceover into a finished video with sound effects.
 allowed-tools: google default_api image_gen
 ---
 
